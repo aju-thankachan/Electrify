@@ -1,0 +1,153 @@
+{% extends 'User/Head_User.html' %}
+{% block content %}
+
+<style>
+    /* ===== Theme Green ===== */
+:root {
+    --theme-green: #32C36C;
+    --theme-green-dark: #28a85a;
+}
+
+/* Headings */
+.theme-green {
+    color: var(--theme-green);
+}
+
+/* Buttons */
+.btn-theme-green {
+    background-color: var(--theme-green);
+    border-color: var(--theme-green);
+    color: #fff;
+}
+
+.btn-theme-green:hover {
+    background-color: var(--theme-green-dark);
+    border-color: var(--theme-green-dark);
+    color: #fff;
+}
+
+/* Card top border */
+.card-theme {
+    border-top: 5px solid var(--theme-green);
+}
+
+/* Table header */
+.table-theme thead th {
+    color: var(--theme-green);
+}
+
+/* Badge */
+.badge-theme-green {
+    background-color: var(--theme-green);
+}
+
+/* Input focus */
+.form-control:focus,
+textarea:focus {
+    border-color: var(--theme-green);
+    box-shadow: 0 0 0 0.2rem rgba(50, 195, 108, 0.25);
+}
+
+</style>
+
+<div class="container py-5">
+
+    <!-- Page Title -->
+    <div class="text-center mb-5">
+        <h2 class="fw-bold theme-green">Complaints</h2>
+        <p class="text-muted">Submit your complaint and track responses</p>
+    </div>
+
+    <!-- Complaint Form -->
+    <div class="row justify-content-center mb-5">
+        <div class="col-lg-8">
+            <div class="card shadow border-0 rounded-4 card-theme">
+                <div class="card-body p-4">
+                    <h5 class="mb-4 fw-semibold">Raise a Complaint</h5>
+
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label class="form-label">Complaint Title</label>
+                            <input type="text" name="txt_title"
+                                   class="form-control bg-light border-0"
+                                   placeholder="Enter complaint title" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Complaint Content</label>
+                            <textarea name="txt_content"
+                                      class="form-control bg-light border-0"
+                                      rows="4"
+                                      placeholder="Describe your issue..." required></textarea>
+                        </div>
+
+                        <div class="text-center">
+                            <button type="submit"
+                                    class="btn btn-theme-green rounded-pill px-5 py-2">
+                                Submit Complaint
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Complaints List -->
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow border-0 rounded-4">
+                <div class="card-body p-4">
+                    <h5 class="mb-4 fw-semibold">My Complaints</h5>
+
+                    {% if data %}
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle table-theme">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Title</th>
+                                    <th>Content</th>
+                                    <th>Date</th>
+                                    <th>Reply</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for i in data %}
+                                <tr>
+                                    <td>{{ forloop.counter }}</td>
+                                    <td>{{ i.complaint_title }}</td>
+                                    <td>{{ i.complaint_content }}</td>
+                                    <td>{{ i.complaint_date }}</td>
+                                    <td>
+                                        {% if i.complaint_reply %}
+                                            <span class="badge badge-theme-green">
+                                                {{ i.complaint_reply }}
+                                            </span>
+                                        {% else %}
+                                            <span class="badge bg-warning text-dark">
+                                                Pending
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                        <p class="text-center text-muted mb-0">
+                            No complaints submitted yet.
+                        </p>
+                    {% endif %}
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock content %}

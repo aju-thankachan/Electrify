@@ -1,0 +1,124 @@
+{% extends 'User/Head_User.html' %}
+{% block content %}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <!-- Profile Card -->
+            <div class="card shadow border-0 rounded-4 card-theme">
+                <div class="card-body p-4">
+
+                    <!-- Profile Image -->
+                    <div class="text-center mb-4">
+                        <img src="{{profile.image.url}}" 
+                             class="rounded-circle shadow"
+                             width="200" height="200"
+                             style="object-fit: cover;"
+                             alt="Profile Picture">
+                    </div>
+
+                    <!-- Page Title -->
+                    <h3 class="text-center mb-4 fw-bold theme-green">My Profile</h3>
+
+                    <!-- Profile Details -->
+                    <div class="row mb-3">
+                        <div class="col-md-4 fw-semibold theme-green">Name</div>
+                        <div class="col-md-8">{{profile.user_name}}</div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4 fw-semibold theme-green">Email</div>
+                        <div class="col-md-8">{{profile.user_email}}</div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4 fw-semibold theme-green">Contact</div>
+                        <div class="col-md-8">{{profile.contact_number}}</div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4 fw-semibold theme-green">Address</div>
+                        <div class="col-md-8">{{profile.address}}</div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4 fw-semibold theme-green">District</div>
+                        <div class="col-md-8">{{profile.place.district.district_name}}</div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-4 fw-semibold theme-green">Place</div>
+                        <div class="col-md-8">{{profile.place.place_name}}</div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="text-center">
+                        <a href="{% url 'User:editprofile' %}" 
+                           class="btn btn-theme-green rounded-pill px-4 me-3">
+                            Edit Profile
+                        </a>
+
+                        <a href="{% url 'User:changepassword' %}" 
+                           class="btn btn-outline-theme-green rounded-pill px-4">
+                            Change Password
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Theme CSS -->
+<style>
+:root {
+    --theme-green: #32C36C;
+    --theme-green-dark: #28a85a;
+}
+
+/* Headings */
+.theme-green {
+    color: var(--theme-green);
+}
+
+/* Buttons */
+.btn-theme-green {
+    background-color: var(--theme-green);
+    border-color: var(--theme-green);
+    color: #fff;
+}
+
+.btn-theme-green:hover {
+    background-color: var(--theme-green-dark);
+    border-color: var(--theme-green-dark);
+    color: #fff;
+}
+
+/* Outline button for secondary action */
+.btn-outline-theme-green {
+    color: var(--theme-green);
+    border-color: var(--theme-green);
+}
+
+.btn-outline-theme-green:hover {
+    background-color: var(--theme-green);
+    color: #fff;
+}
+
+/* Card border top */
+.card-theme {
+    border-top: 5px solid var(--theme-green);
+}
+</style>
+
+{% if msg %}
+<script>
+    alert("{{msg}}");
+    window.location = "{% url 'User:myprofile' %}";
+</script>
+{% endif %}
+
+{% endblock content %}

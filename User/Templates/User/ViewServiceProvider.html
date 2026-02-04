@@ -1,0 +1,88 @@
+{% extends 'User/Head_User.html' %}
+{% block content %}
+<div class="container-xxl py-5">
+    <div class="container">
+
+        <!-- Page Header -->
+        <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+            <h4 class="text-primary">Browse Our Trusted Service Partners</h4>
+            
+        </div>
+
+        <!-- Search & Filter -->
+        <div class="row mb-4 wow fadeInUp" data-wow-delay="0.2s">
+            <div class="col-md-4 mb-2">
+                <input type="text" id="searchName" class="form-control border-0 shadow-sm" placeholder="Search by Name">
+            </div>
+            <div class="col-md-4 mb-2">
+                <select id="filterDistrict" class="form-select border-0 shadow-sm">
+                    <option value="">Select District</option>
+                    {% for district in districts %}
+                        <option value="{{ district.district_name }}">{{ district.district_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-4 mb-2">
+                <select id="filterPlace" class="form-select border-0 shadow-sm">
+                    <option value="">Select Place</option>
+                    {% for place in places %}
+                        <option value="{{ place.place_name }}">{{ place.place_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <!-- Service Provider Table -->
+        <div class="table-responsive wow fadeInUp" data-wow-delay="0.3s">
+            <table class="table table-bordered table-hover align-middle shadow rounded">
+                <thead class="table-primary text-center">
+                    <tr>
+                        <th>Sl No</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Contact Number</th>
+                        <th>Address</th>
+                        <th>Photo</th>
+                        <th>Proof</th>
+                        <th>District</th>
+                        <th>Place</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="providerTable">
+                    {% for i in acceptedlist %}
+                    <tr class="text-center">
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ i.serviceprovider_name }}</td>
+                        <td>{{ i.serviceprovider_email }}</td>
+                        <td>{{ i.serviceprovider_contact }}</td>
+                        <td>{{ i.serviceprovider_address }}</td>
+                        <td>
+                            <img src="{{ i.serviceprovider_photo.url }}" alt="Photo" class="img-fluid rounded" style="width:80px; height:80px; object-fit:cover;">
+                        </td>
+                        <td>
+                            <img src="{{ i.serviceprovider_proof.url }}" alt="Proof" class="img-fluid rounded" style="width:80px; height:80px; object-fit:cover;">
+                        </td>
+                        <td>{{ i.place.district.district_name }}</td>
+                        <td>{{ i.place.place_name }}</td>
+                        <td>
+                            <a href="{% url 'User:sentrequest' i.id %}" class="btn btn-primary btn-sm rounded-pill">Send Request</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+
+
+{% if msg %}
+<script>
+    alert("{{ msg }}");
+    window.location="{% url 'User:viewserviceprovider' %}";
+</script>
+{% endif %}
+{% endblock content %}

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serviceprovider home</title>
+</head>
+<body>
+    <h1>Welcome {{Data.serviceprovider_name}}</h1>
+    <Button><a href="{% url 'ServiceProvider:myprofile' %}">My Profile</a></Button>
+    <Button><a href="{% url 'ServiceProvider:myservices' %}">My Services</a></Button>
+    <Button><a href="{% url 'ServiceProvider:viewservicerequests' %}">Service requests</a></Button>
+    <Button><a href="{% url 'ServiceProvider:logout' %}">Logout</a></Button>
+</body>
+</html>
+{% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location="{% url 'ServiceProvider:homepage' %}"
+</script>
+{% endif %}

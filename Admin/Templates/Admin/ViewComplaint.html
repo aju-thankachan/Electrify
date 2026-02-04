@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaints</title>
+</head>
+<body>
+    <center><h2>View Complaints</h2></center>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+       <table align="center" border="1">
+        <tr>
+            <td>SI NO</td>
+            <td>User name</td>
+            <td>Email</td>
+            <td>Title</td>
+            <td>Content</td>
+            <td>Date</td>
+            <td>Action</td>
+        </tr>
+        {% for i in data %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.user.user_name}}</td>
+            <td>{{i.user.user_email}}</td>
+            <td>{{i.complaint_title}}</td>
+            <td>{{i.complaint_content}}</td>
+            <td>{{i.complaint_date}}</td>
+            <td>
+                <a href="{% url 'Admin:reply' i.id %}">Reply</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table><br><br>
+
+    <table align="center" border="1">
+        <tr>
+            <td colspan="7" align="center">Replied Complaints</td>
+        </tr>
+        <tr>
+            <td>SI NO</td>
+            <td>User name</td>
+            <td>Email</td>
+            <td>Title</td>
+            <td>Content</td>
+            <td>Date</td>
+            <td>Reply submitted</td>
+        </tr>
+        {% for i in replied %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.user.user_name}}</td>
+            <td>{{i.user.user_email}}</td>
+            <td>{{i.complaint_title}}</td>
+            <td>{{i.complaint_content}}</td>
+            <td>{{i.complaint_date}}</td>
+            <td>{{i.complaint_reply}}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    </form>
+</body>
+</html>
+{% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location="{% url 'Admin:viewcomplaint' %}"
+</script>
+{% endif %}

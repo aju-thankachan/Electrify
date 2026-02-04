@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaints</title>
+</head>
+<body>
+    <center><h2>Reply Complaints</h2></center>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+       <table align="center" border="1">
+        <tr>
+            <td>Reply</td>
+            <td><textarea name="txt_reply" id="" rows="8" cols="30"></textarea></td>
+        </tr>
+        <tr>
+            <td colspan="2" align="center"><button>Submit</button></td>
+        </tr>
+    </table>
+
+    </form>
+</body>
+
+</html>

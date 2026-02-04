@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyProfile</title>
+</head>
+<body>
+    <h4>Service Provider Profile</h4>
+    <form method="post">
+        {% csrf_token %}
+        <table border="1"><tr>
+            
+            <td colspan="2" align="center"><img src="{{profile.serviceprovider_photo.url}}" alt="Profile Picture" width="230" height="230"></td>
+        </tr>
+        <tr>
+            <td>Name</td>
+            <td>{{profile.serviceprovider_name}}</td>
+        </tr>
+        <tr>
+            <td>Email</td>
+            <td>{{profile.serviceprovider_email}}</td>
+        </tr>
+        <tr>
+            <td>Contact</td>
+            <td>{{profile.serviceprovider_contact}}</td>
+        </tr>
+        <tr>
+            <td>Address</td>
+            <td><textarea>{{profile.serviceprovider_address}}</textarea></td>
+        </tr>
+        <tr>
+            <td>District</td>
+            <td>{{profile.place.district.district_name}}</td>
+        </tr>
+        <tr>
+            <td>Place</td>
+            <td>{{profile.place.place_name}}</td>
+        </tr>
+        <tr>
+            <td><button><a href="{% url 'ServiceProvider:editprofile' %}">Edit Profile</a></button></td>
+            <td><button><a href="{% url 'ServiceProvider:changepassword' %}">Change Password</a></button></td>
+            
+        </tr>
+    </table>
+    </form>
+</body>
+</html>
+
+{% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location="{% url 'ServiceProvider:myprofile' %}"
+</script>
+{% endif %}
