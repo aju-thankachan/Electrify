@@ -28,4 +28,5 @@ urlpatterns = [
     path('serviceproviderlist',views.serviceproviderlist,name="serviceproviderlist"),
     path('acceptserviceprovider/<int:aid>',views.acceptserviceprovider,name="acceptserviceprovider"),
     path('rejectserviceprovider/<int:rid>',views.rejectserviceprovider,name="rejectserviceprovider"),
+    path('logout',views.logout,name="logout"),
 ]

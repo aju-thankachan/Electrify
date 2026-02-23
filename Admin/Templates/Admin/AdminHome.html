@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="{% static 'Admin/css/vertical-layout-light/style.css' %}">
   <!-- endinject -->
   <link rel="shortcut icon" href="{% static 'Admin/images/favicon.png' %}" />
+  <link href="https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css" rel="stylesheet">
 </head>
 <body>
   <div class="container-scroller"> 
@@ -189,7 +190,7 @@
               <a class="dropdown-item"><i class="dropdown-item-icon mdi mdi-message-text-outline text-primary me-2"></i> Messages</a>
               <a class="dropdown-item"><i class="dropdown-item-icon mdi mdi-calendar-check-outline text-primary me-2"></i> Activity</a>
               <a class="dropdown-item"><i class="dropdown-item-icon mdi mdi-help-circle-outline text-primary me-2"></i> FAQ</a>
-              <a class="dropdown-item"><i class="dropdown-item-icon mdi mdi-power text-primary me-2"></i>Sign Out</a>
+              <a class="dropdown-item" href="{% url 'Admin:logout' %}"><i class="dropdown-item-icon mdi mdi-power text-primary me-2"></i>Sign Out</a>
             </div>
           </li>
         </ul>
@@ -370,55 +371,106 @@
         </div>
       </div>
       <!-- partial -->
-      <!-- partial:partials/_sidebar.html -->
-      <nav class="sidebar sidebar-offcanvas" id="sidebar">
-        <ul class="nav">
-          <li class="nav-item">
-            <a class="nav-link" href="{% url 'Admin:AdminHome' %}">
-              <i class="mdi mdi-grid-large menu-icon"></i>
-              <span class="menu-title">Dashboard</span>
-            </a>
-          </li>
-          <li class="nav-item nav-category">Links</li>
-          <li class="nav-item">
-            <a class="nav-link" href="{% url 'Admin:district' %}">
-              <i class="mdi mdi-grid-large menu-icon"></i>
-              <span class="menu-title">Manage District</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="{% url 'Admin:place' %}">
-              <i class="mdi mdi-grid-large menu-icon"></i>
-              <span class="menu-title">Manage Place</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="{% url 'Admin:category' %}">
-              <i class="mdi mdi-grid-large menu-icon"></i>
-              <span class="menu-title">Manage Category</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="{% url 'Admin:UserView' %}">
-              <i class="mdi mdi-grid-large menu-icon"></i>
-              <span class="menu-title">Manage Users</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="{% url 'Admin:serviceproviderlist' %}">
-              <i class="mdi mdi-grid-large menu-icon"></i>
-              <span class="menu-title">Manage Service Providers</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="{% url 'Admin:viewcomplaint' %}">
-              <i class="mdi mdi-grid-large menu-icon"></i>
-              <span class="menu-title">View Complaints</span>
-            </a>
-          </li>
+      <!-- partial:partials/_sidebar.html --> 
+<nav class="sidebar sidebar-offcanvas" id="sidebar">
+  <ul class="nav">
 
-        </ul>
-      </nav>
+    <!-- Dashboard -->
+    <li class="nav-item">
+      <a class="nav-link" href="{% url 'Admin:AdminHome' %}">
+        <i class="mdi mdi-view-dashboard-outline menu-icon"></i>
+        <span class="menu-title">Dashboard</span>
+      </a>
+    </li>
+
+    <li class="nav-item nav-category">SERVICE CONTROL</li>
+
+    <!-- District -->
+    <li class="nav-item">
+      <a class="nav-link" href="{% url 'Admin:district' %}">
+        <i class="mdi mdi-map-marker-radius-outline menu-icon"></i>
+        <span class="menu-title">Manage District</span>
+      </a>
+    </li>
+
+    <!-- Place -->
+    <li class="nav-item">
+      <a class="nav-link" href="{% url 'Admin:place' %}">
+        <i class="mdi mdi-map-outline menu-icon"></i>
+        <span class="menu-title">Manage Place</span>
+      </a>
+    </li>
+
+    <!-- Manage Services -->
+<li class="nav-item">
+  <a class="nav-link" href="{% url 'Admin:category' %}">
+    <i class="mdi mdi-tools menu-icon"></i>
+    <span class="menu-title">Manage Services</span>
+  </a>
+</li>
+
+    <!-- Users -->
+    <li class="nav-item">
+      <a class="nav-link" href="{% url 'Admin:UserView' %}">
+        <i class="mdi mdi-account-group-outline menu-icon"></i>
+        <span class="menu-title">Manage Users</span>
+      </a>
+    </li>
+
+    <!-- Service Providers -->
+    <li class="nav-item">
+      <a class="nav-link" href="{% url 'Admin:serviceproviderlist' %}">
+        <i class="mdi mdi-account-hard-hat-outline menu-icon"></i>
+        <span class="menu-title">Service Providers</span>
+      </a>
+    </li>
+
+    <!-- Complaints -->
+    <li class="nav-item">
+      <a class="nav-link" href="{% url 'Admin:viewcomplaint' %}">
+        <i class="mdi mdi-alert-circle-outline menu-icon"></i>
+        <span class="menu-title">Complaints</span>
+      </a>
+    </li>
+
+    <li class="nav-item nav-category">MANAGEMENT</li>
+
+    <!-- Payments -->
+    <li class="nav-item">
+      <a class="nav-link" href="#">
+        <i class="mdi mdi-credit-card-outline menu-icon"></i>
+        <span class="menu-title">Payments</span>
+      </a>
+    </li>
+
+    <!-- Reports -->
+    <li class="nav-item">
+      <a class="nav-link" href="#">
+        <i class="mdi mdi-chart-line menu-icon"></i>
+        <span class="menu-title">Reports</span>
+      </a>
+    </li>
+
+    <li class="nav-item nav-category">SYSTEM</li>
+
+    <!-- Settings -->
+    <li class="nav-item">
+      <a class="nav-link" href="#">
+        <i class="mdi mdi-cog-outline menu-icon"></i>
+        <span class="menu-title">Settings</span>
+      </a>
+    </li>
+
+    <!-- Logout -->
+    <li class="nav-item">
+      <a class="nav-link" href="#">
+        <i class="mdi mdi-logout menu-icon"></i>
+        <span class="menu-title">Logout</span>
+      </a>
+    </li>
+
+  </ul>
+</nav>
       <!-- partial -->
       <div class="main-panel">
         <div class="content-wrapper">

@@ -2,121 +2,173 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<title>Login V15</title>
+	<title>Electrify Login</title>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-<!--===============================================================================================-->	
-	<link rel="icon" type="image/png" href="{% static 'Login/images/icons/favicon.ico' %}"/>
-<!--===============================================================================================-->
-	<link rel="stylesheet" type="text/css" href="{% static 'Login/vendor/bootstrap/css/bootstrap.min.css' %}">
-<!--===============================================================================================-->
-	<link rel="stylesheet" type="text/css" href="{% static 'Login/fonts/font-awesome-4.7.0/css/font-awesome.min.css' %}">
-<!--===============================================================================================-->
-	<link rel="stylesheet" type="text/css" href="{% static 'Login/fonts/Linearicons-Free-v1.0.0/icon-font.min.css' %}">
-<!--===============================================================================================-->
-	<link rel="stylesheet" type="text/css" href="{% static 'Login/vendor/animate/animate.css' %}">
-<!--===============================================================================================-->	
-	<link rel="stylesheet" type="text/css" href="{% static 'Login/vendor/css-hamburgers/hamburgers.min.css' %}">
-<!--===============================================================================================-->
-	<link rel="stylesheet" type="text/css" href="{% static 'Login/vendor/animsition/css/animsition.min.css' %}">
-<!--===============================================================================================-->
-	<link rel="stylesheet" type="text/css" href="{% static 'Login/vendor/select2/select2.min.css' %}">
-<!--===============================================================================================-->	
-	<link rel="stylesheet" type="text/css" href="{% static 'Login/vendor/daterangepicker/daterangepicker.css' %}">
-<!--===============================================================================================-->
-	<link rel="stylesheet" type="text/css" href="{% static 'Login/css/util.css' %}">
-	<link rel="stylesheet" type="text/css" href="{% static 'Login/css/main.css' %}">
-<!--===============================================================================================-->
+
+	<link rel="icon" href="{% static 'Login/images/icons/favicon.ico' %}"/>
+	<link rel="stylesheet" href="{% static 'Login/vendor/bootstrap/css/bootstrap.min.css' %}">
+	<link rel="stylesheet" href="{% static 'Login/fonts/font-awesome-4.7.0/css/font-awesome.min.css' %}">
+	<link rel="stylesheet" href="{% static 'Login/css/util.css' %}">
+	<link rel="stylesheet" href="{% static 'Login/css/main.css' %}">
+
+<style>
+
+/* ===== Electrical Background ===== */
+.container-login100{
+	background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+	            url("{% static 'Login/images/electrical-bg.jpg' %}");
+	background-size: cover;
+	background-position: center;
+	background-attachment: fixed;
+}
+
+/* Glass Card */
+.wrap-login100{
+	background: rgba(255,255,255,0.95);
+	border-radius: 20px;
+	box-shadow: 0 15px 45px rgba(0,0,0,0.3);
+	padding-top: 25px;
+}
+
+/* ===== Premium Heading ===== */
+.premium-heading{
+	text-align:center;
+	margin-bottom:25px;
+}
+
+.premium-heading h1{
+	font-size:34px;
+	font-weight:700;
+	color:#32C36C;
+	text-shadow:0 0 12px rgba(50,195,108,0.5);
+	letter-spacing:1px;
+}
+
+.premium-heading p{
+	color:#555;
+	font-size:15px;
+	margin-top:6px;
+}
+
+/* Divider Line */
+.heading-divider{
+	width:70px;
+	height:4px;
+	background:#32C36C;
+	margin:12px auto 18px auto;
+	border-radius:10px;
+}
+
+/* Input Glow */
+.input100:focus{
+	border-color:#32C36C;
+	box-shadow:0 0 10px rgba(50,195,108,0.4);
+}
+
+/* Login Button */
+.login100-form-btn{
+	background: linear-gradient(45deg,#32C36C,#28a85a);
+	border-radius:30px;
+	transition:0.3s;
+	color:white;
+	border:none;
+	font-weight:600;
+}
+
+.login100-form-btn:hover{
+	transform:scale(1.05);
+	color:white;
+	box-shadow:0 8px 20px rgba(50,195,108,0.5);
+}
+
+/* Cancel Button */
+.cancel-btn{
+	background:#6c757d;
+	color:white;
+	border:none;
+	border-radius:30px;
+	transition:0.3s;
+	font-weight:600;
+}
+
+.cancel-btn:hover{
+	background:#5a6268;
+	color:white;
+	transform:scale(1.05);
+}
+
+</style>
+
 </head>
 <body>
-	<div class="limiter">
-		<div class="container-login100">
-			<div class="wrap-login100">
-				<div class="login100-form-title" style="background-image: url({% static 'Login/images/bg-01.jpg' %});">
-					<span class="login100-form-title-1">
-						Sign In
-					</span>
-				</div>
 
-				<form class="login100-form validate-form" method="post" enctype="multipart/form-data">
-				{% csrf_token %}
-					<div class="wrap-input100 validate-input m-b-26" data-validate="Email id is required">
-						<span class="label-input100">Email id</span>
-						<input class="input100" type="text" name="txt_email" placeholder="Enter email id">
-						<span class="focus-input100"></span>
-					</div>
+<div class="limiter">
+<div class="container-login100">
+<div class="wrap-login100">
 
-					<div class="wrap-input100 validate-input m-b-18" data-validate = "Password is required">
-						<span class="label-input100">Password</span>
-						<input class="input100" type="password" name="txt_password" placeholder="Enter password">
-						<span class="focus-input100"></span>
-					</div>
-
-					<div>
-                        <div class="flex-sb-m w-full p-b-30">
-
-							<a href="#" class="txt1">
-								Forgot Password?
-							</a>
-                            
-						</div>
-                    </div>
-                    <div class="flex-sb-m w-full p-b-30">
-						<!-- <div class="contact100-form-checkbox">
-							<input class="input-checkbox100" id="ckb1" type="checkbox" name="remember-me">
-							<label class="label-checkbox100" for="ckb1">
-								Remember me
-							</label>
-						</div> -->
-
-                        <div>
-							<a href="{% url 'Guest:NewUser' %}" class="txt2">
-								New User?
-							</a>
-						</div>
-
-                        <div>
-							<a href="{% url 'Guest:serviceprovider' %}" class="txt2">
-								New Service Provider?
-							</a>
-						</div>
-
-					</div>
-
-					<div class="container-login100-form-btn">
-						<button class="login100-form-btn">
-							Login
-						</button>
-					</div>
-				</form>
-			</div>
-		</div>
+	<!-- ===== Premium Heading Section ===== -->
+	<div class="premium-heading"><br>
+		<h1>⚡ Electrify Login</h1>
 	</div>
 
-	
-<!--===============================================================================================-->
-	<script src="{% static 'Login/vendor/jquery/jquery-3.2.1.min.js' %}"></script>
-<!--===============================================================================================-->
-	<script src="{% static 'Login/vendor/animsition/js/animsition.min.js' %}"></script>
-<!--===============================================================================================-->
-	<script src="{% static 'Login/vendor/bootstrap/js/popper.js' %}"></script>
-	<script src="{% static 'Login/vendor/bootstrap/js/bootstrap.min.js' %}"></script>
-<!--===============================================================================================-->
-	<script src="{% static 'Login/vendor/select2/select2.min.js' %}"></script>
-<!--===============================================================================================-->
-	<script src="{% static 'Login/vendor/daterangepicker/moment.min.js' %}"></script>
-	<script src="{% static 'Login/vendor/daterangepicker/daterangepicker.js' %}"></script>
-<!--===============================================================================================-->
-	<script src="{% static 'Login/vendor/countdowntime/countdowntime.js' %}"></script>
-<!--===============================================================================================-->
-	<script src="{% static 'Login/js/main.js' %}"></script>
+	<form class="login100-form validate-form" method="post">
+	{% csrf_token %}
+
+		<!-- Email -->
+		<div class="wrap-input100 validate-input m-b-26">
+			<span class="label-input100">Email Address</span>
+			<input class="input100" type="text" name="txt_email" placeholder="Enter your email">
+			<span class="focus-input100"></span>
+		</div>
+
+		<!-- Password -->
+		<div class="wrap-input100 validate-input m-b-18">
+			<span class="label-input100">Password</span>
+			<input class="input100" type="password" name="txt_password" placeholder="Enter your password">
+			<span class="focus-input100"></span>
+		</div>
+
+		<!-- Forgot Password -->
+		<div class="flex-sb-m w-full p-b-20">
+			<a href="#" class="txt1">Forgot Password?</a>
+		</div>
+
+		<!-- Register Links -->
+		<div class="flex-sb-m w-full p-b-25">
+			<a href="{% url 'Guest:NewUser' %}" class="txt2">New User?</a>
+			<a href="{% url 'Guest:serviceprovider' %}" class="txt2">Service Provider?</a>
+		</div>
+
+		<!-- Buttons Same Line -->
+		<div class="container-login100-form-btn" style="display:flex; gap:15px;">
+
+			<button class="login100-form-btn" style="flex:1;">
+				Login
+			</button>
+
+			<a href="{% url 'Guest:guesthome' %}"
+			   class="cancel-btn login100-form-btn"
+			   style="flex:1; text-align:center; line-height:46px;">
+				Cancel
+			</a>
+
+		</div>
+
+	</form>
+
+</div>
+</div>
+</div>
+
+<script src="{% static 'Login/vendor/jquery/jquery-3.2.1.min.js' %}"></script>
+<script src="{% static 'Login/vendor/bootstrap/js/bootstrap.min.js' %}"></script>
 
 </body>
 </html>
 
 {% if msg %}
 <script>
-    alert("{{msg}}")
-    
+	alert("{{msg}}")
 </script>
 {% endif %}

@@ -57,7 +57,7 @@ def login(request):
 
         usercount=tbl_user.objects.filter(user_email=email,user_password=password).count()
         admincount=tbl_adminreg.objects.filter(admin_email=email,admin_password=password).count()
-        serviceprovidercount=tbl_serviceprovider.objects.filter(serviceprovider_email=email,serviceprovider_password=password).count()
+        serviceprovidercount=tbl_serviceprovider.objects.filter(serviceprovider_email=email,serviceprovider_password=password,serviceprovider_status=1).count()
 
         if usercount >0:
             userdata=tbl_user.objects.get(user_email=email,user_password=password)
@@ -74,7 +74,7 @@ def login(request):
             request.session['aid']=admindata.id
             return redirect("Admin:AdminHome")
         else:
-            return render(request,'Guest/Login.html',{'msg':"Invalid Login"})
+            return render(request,'Guest/Login.html',{'msg':"Login Failed"})
     else:
         return render(request,'Guest/Login.html')
 

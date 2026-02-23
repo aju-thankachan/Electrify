@@ -49,9 +49,11 @@ def changepassword(request):
    else:
       return render(request,"ServiceProvider/ChangePassword.html",{'data':userdata})
 
+
+
 def myservices(request):
+    userdata=tbl_serviceprovider.objects.get(id=request.session['sid'])
     categorydata=tbl_category.objects.all()
-    myservices=tbl_serviceprovider.objects.filter(id=request.session['sid'])
     servicedata=tbl_electricalservices.objects.filter(serviceprovider=request.session['sid'])
     if request.method == 'POST':
         category=tbl_category.objects.get(id=request.POST.get("select_category"))
@@ -59,20 +61,21 @@ def myservices(request):
         servicedescription = request.POST.get('txt_description')
 
         tbl_electricalservices.objects.create(category=category,serviceprovider=serviceprovider,service_description=servicedescription)
-        return render(request,'ServiceProvider/MyServices.html',{'msg':'Description Inserted'})
+        return render(request,'ServiceProvider/MyServices.html',{'msg':'Service Inserted Successfully'})
     else:
-        return render(request,'ServiceProvider/MyServices.html',{'categorydata':categorydata,'servicedata':servicedata})
+        return render(request,'ServiceProvider/MyServices.html',{'categorydata':categorydata,'servicedata':servicedata,'Data':userdata})
 
 
 def delService(request,service_did):
     tbl_electricalservices.objects.get(id=service_did).delete()
-    return render(request,'ServiceProvider/MyServices.html',{'msg':'Service Deleted'})
+    return render(request,'ServiceProvider/MyServices.html',{'msg':'Service Deleted Successfully'})
 
 def viewservicerequests(request):
-    servicerequests=tbl_booking.objects.filter(booking_status=0)
-    acceptedlist=tbl_booking.objects.filter(booking_status=1)
-    rejectedlist=tbl_booking.objects.filter(booking_status=2)
-    return render(request,"ServiceProvider/ViewServiceRequests.html",{'servicerequests':servicerequests, 'acceptedlist':acceptedlist, 'rejectedlist':rejectedlist})
+    userdata=tbl_serviceprovider.objects.get(id=request.session['sid'])
+    servicerequests=tbl_booking.objects.filter(booking_status=0,serviceprovider_id=request.session['sid']).order_by('-id')
+    acceptedlist=tbl_booking.objects.filter(booking_status=1,serviceprovider_id=request.session['sid'])
+    rejectedlist=tbl_booking.objects.filter(booking_status=2,serviceprovider_id=request.session['sid'])
+    return render(request,"ServiceProvider/ViewServiceRequests.html",{'servicerequests':servicerequests, 'acceptedlist':acceptedlist, 'rejectedlist':rejectedlist,'Data':userdata})
 
 def acceptservice(request,aid):
     data=tbl_booking.objects.get(id=aid)

@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render,redirect
 from Admin.models import *
 from Guest.models import *
 from User.models import *
@@ -195,3 +195,7 @@ def rejectserviceprovider(request,rid):
     data.serviceprovider_status=2
     data.save()
     return render(request,'Admin/ServiceProviderList.html',{'msg':"rejected"})
+
+def logout(request):
+   del request.session['aid']
+   return redirect("Guest:guesthome")

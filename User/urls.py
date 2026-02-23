@@ -12,4 +12,6 @@ urlpatterns = [
     path('viewserviceprovider',views.viewserviceprovider,name='viewserviceprovider'),
     path('sentrequest/<int:sid>',views.sentrequest,name='sentrequest'),
     path('logout',views.logout,name="logout"),
+    path('Contact',views.contact,name='contact'),
+    path('viewproviderdetails/<int:sid>',views.viewproviderdetails,name='viewproviderdetails'),
 ]

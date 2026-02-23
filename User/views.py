@@ -2,6 +2,7 @@ from django.shortcuts import render,redirect
 from Admin.models import *
 from Guest.models import *
 from User.models import *
+from ServiceProvider.models import *
 
 # Create your views here.
 def homepage(request):
@@ -88,16 +89,30 @@ def viewserviceprovider(request):
 def sentrequest(request,sid):
     userdata=tbl_user.objects.get(id=request.session['uid'])
     serviceprovider=tbl_serviceprovider.objects.get(id=sid)
-    categorydata=tbl_category.objects.all()
+    categorydata=tbl_electricalservices.objects.filter(serviceprovider_id=sid)
     if request.method == 'POST':
         bookingtodate = request.POST.get('txt_bookingtodate')
         category=tbl_category.objects.get(id=request.POST.get("select_category"))
         bookingdescription = request.POST.get('txt_description')
         tbl_booking.objects.create(booking_todate=bookingtodate,booking_description=bookingdescription,category=category,serviceprovider=serviceprovider,user=userdata)
-        return render(request,'User/Request.html',{'msg':'Data Inserted'})
+        return render(request,'User/Request.html',{'msg':'Request Submitted Successfully'})
     else:
         return render(request,'User/Request.html',{'categorydata':categorydata})
 
 def logout(request):
    del request.session['uid']
    return redirect("Guest:guesthome")
+
+def contact(request):
+    if 'uid' not in request.session:
+      return redirect("Guest:login")
+    else:
+        return render(request,'User/Contact.html')
+
+def viewproviderdetails(request,sid):
+    if 'uid' not in request.session:
+      return redirect("Guest:login")
+    else:
+        providerdata=tbl_serviceprovider.objects.get(id=sid)
+        servicedata=tbl_electricalservices.objects.filter(serviceprovider_id=sid)
+        return render(request,'User/ViewProviderDetails.html',{'provider':providerdata,'services':servicedata})

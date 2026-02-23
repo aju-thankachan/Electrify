@@ -38,12 +38,10 @@
                 <thead class="table-primary text-center">
                     <tr>
                         <th>Sl No</th>
+                        <th>Photo</th>
                         <th>Name</th>
                         <th>Email</th>
                         <th>Contact Number</th>
-                        <th>Address</th>
-                        <th>Photo</th>
-                        <th>Proof</th>
                         <th>District</th>
                         <th>Place</th>
                         <th>Action</th>
@@ -53,20 +51,16 @@
                     {% for i in acceptedlist %}
                     <tr class="text-center">
                         <td>{{ forloop.counter }}</td>
-                        <td>{{ i.serviceprovider_name }}</td>
-                        <td>{{ i.serviceprovider_email }}</td>
-                        <td>{{ i.serviceprovider_contact }}</td>
-                        <td>{{ i.serviceprovider_address }}</td>
                         <td>
                             <img src="{{ i.serviceprovider_photo.url }}" alt="Photo" class="img-fluid rounded" style="width:80px; height:80px; object-fit:cover;">
                         </td>
-                        <td>
-                            <img src="{{ i.serviceprovider_proof.url }}" alt="Proof" class="img-fluid rounded" style="width:80px; height:80px; object-fit:cover;">
-                        </td>
+                        <td>{{ i.serviceprovider_name }}</td>
+                        <td>{{ i.serviceprovider_email }}</td>
+                        <td>{{ i.serviceprovider_contact }}</td>
                         <td>{{ i.place.district.district_name }}</td>
                         <td>{{ i.place.place_name }}</td>
                         <td>
-                            <a href="{% url 'User:sentrequest' i.id %}" class="btn btn-primary btn-sm rounded-pill">Send Request</a>
+                            <a href="{% url 'User:viewproviderdetails' i.id %}" class="btn btn-primary btn-sm rounded-pill">View Details</a>
                         </td>
                     </tr>
                     {% endfor %}

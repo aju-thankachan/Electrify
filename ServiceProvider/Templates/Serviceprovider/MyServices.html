@@ -1,60 +1,137 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h2>Manage Services</h2>
-    <form method="post">
-        {% csrf_token %}
+{% extends 'Serviceprovider/Head_Serviceprovider.html' %}
+{% block content %}
 
-    <table border="1">
-        <tr>
-            <td>Select Service Category </td>
-            <td>
-                <select name="select_category" id="">
-                <option value="">--select--</option>
-                  {% for i in categorydata %}
-                      <option value="{{i.id}}">{{i.category_name}}</option>
-                  {% endfor %}
-                </select>
-            </td>
-        </tr>
+<div class="container py-5">
 
-        <tr>
-            <td>Description</td>
-            <td><textarea name="txt_description" id="" rows="4" cols="30"></textarea></td>
-        </tr>
-        <tr>
-            <td colspan="2" align="center">
-                <input type="submit" name="btn_submit" value="Submit">
-                <input type="submit" name="btn_cancel" value="Cancel">
-            </td>
-        </tr>
-    </table><br>
+    <!-- Page Title -->
+    <div class="text-center mb-5">
+        <h2 class="fw-bold text-primary">Manage Services</h2>
+        <p class="text-muted">Add and manage your service offerings</p>
+    </div>
 
-    <table border="1">
-        <tr>
-            <td>SI NO</td>
-            <td>Category</td>
-            <td>Description</td>
-            <td>Action</td>
-        </tr>
-        {% for i in servicedata %}
-        <tr>
-            <td>{{forloop.counter}}</td>
-            <td>{{i.category.category_name}}</td>
-            <td>{{i.service_description}}</td>
-            <td><a href="{% url 'ServiceProvider:delservice' i.id %}">Delete</a></td>
-        </tr>
-        {% endfor %}
-    </table>
+    <div class="row align-items-stretch">
 
-</form>
-</body>
-</html>
+        <!-- Add Service Form -->
+        <div class="col-lg-5 mb-4 d-flex">
+            <div class="card shadow-lg border-0 rounded-4 w-100">
+                <div class="card-body p-4 d-flex flex-column">
+
+                    <h5 class="mb-3 fw-semibold">Add New Services Offered</h5>
+
+                    <form method="post" class="d-flex flex-column h-100">
+                        {% csrf_token %}
+
+                        <!-- Category -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                Service Type / Category
+                            </label>
+                            <select name="select_category" class="form-select">
+                                <option value="">-- Select Service Type --</option>
+                                {% for i in categorydata %}
+                                <option value="{{i.id}}">
+                                    {{i.category_name}}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                Description
+                            </label>
+                            <textarea name="txt_description"
+                                      class="form-control"
+                                      rows="10"
+                                      style="min-height: 220px; resize: none;"
+                                      placeholder="Enter service description"></textarea>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-flex gap-2 mt-auto pt-2">
+                            <button type="submit"
+                                    name="btn_submit"
+                                    class="btn btn-primary px-4">
+                                Submit
+                            </button>
+
+                            <button type="submit"
+                                    name="btn_cancel"
+                                    class="btn btn-outline-secondary px-4">
+                                Cancel
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Service List -->
+        <div class="col-lg-7 mb-4 d-flex">
+            <div class="card shadow-lg border-0 rounded-4 w-100">
+                <div class="card-body p-4 d-flex flex-column">
+
+                    <h5 class="mb-3 fw-semibold">Your Services</h5>
+
+                    <div class="table-responsive flex-grow-1">
+                        <table class="table table-hover align-middle">
+
+                            <thead class="table-light">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Service / Category</th>
+                                    <th>Description</th>
+                                    <th class="text-center" colspan="2">Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for i in servicedata %}
+                                <tr>
+                                    <td>{{forloop.counter}}</td>
+                                    <td>
+                                        <span class="badge bg-info text-dark">
+                                            {{i.category.category_name}}
+                                        </span>
+                                    </td>
+                                    <td>{{i.service_description}}</td>
+                                    <td class="text-center">
+                                        <a href="{% url 'ServiceProvider:delservice' i.id %}"
+                                           class="btn btn-sm btn-primary">
+                                           Edit
+                                        </a>
+                                    </td>
+                                    <td class="text-center">
+                                        <a href="{% url 'ServiceProvider:delservice' i.id %}"
+                                           class="btn btn-sm btn-danger">
+                                           Delete
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted">
+                                        No services added yet
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
 {% if msg %}
 <script>
     alert("{{msg}}")
@@ -62,3 +139,4 @@
 </script>
 {% endif %}
 
+{% endblock content %}

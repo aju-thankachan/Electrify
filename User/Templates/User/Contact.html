@@ -1,0 +1,214 @@
+{% extends 'User/Head_User.html' %}
+{% block content %}
+
+<div style="
+    background:linear-gradient(135deg,#f8fffb,#ffffff,#f4fff9);
+    min-height:100vh;
+">
+
+<div class="container py-5">
+
+    <!-- Premium Heading -->
+    <div class="text-center mb-5">
+        <h2 style="
+            font-weight:700;
+            color:#32C36C;
+            letter-spacing:1px;
+            font-size:34px;
+        ">
+            Contact Electrify Services
+        </h2>
+
+        <p style="
+            color:#6c757d;
+            font-size:15px;
+            max-width:500px;
+            margin:auto;
+        ">
+            Trusted electrical solutions delivering safety, reliability,
+            and excellence for homes and businesses.
+        </p>
+    </div>
+
+    <!-- Unified Premium Card -->
+    <div style="
+        background:#ffffff;
+        border-radius:26px;
+        overflow:hidden;
+        box-shadow:0 25px 60px rgba(0,0,0,0.08);
+    ">
+
+        <div class="row g-0 align-items-stretch">
+
+            <!-- LEFT PANEL -->
+            <div class="col-lg-5">
+
+                <div style="
+                    padding:55px 45px;
+                    height:100%;
+                    background:linear-gradient(180deg,#ffffff,#f9fffb);
+                    border-right:1px solid #f0f0f0;
+                ">
+
+                    <h4 style="
+                        font-weight:700;
+                        color:#32C36C;
+                        margin-bottom:25px;
+                        letter-spacing:0.5px;
+                    ">
+                        Get In Touch
+                    </h4>
+
+                    <p style="
+                        color:#6c757d;
+                        font-size:14.5px;
+                        margin-bottom:30px;
+                        line-height:1.7;
+                    ">
+                        Reach out to Electrify Services for professional
+                        electrical installation, maintenance, and expert support.
+                    </p>
+
+                    <!-- Contact Blocks -->
+                    <div style="margin-bottom:28px;">
+                        <div style="font-weight:600;margin-bottom:6px;">
+                            📍 Address
+                        </div>
+                        <div style="color:#6c757d;">
+                            Electrify Services<br>
+                            Kochi, Kerala, India
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom:28px;">
+                        <div style="font-weight:600;margin-bottom:6px;">
+                            📞 Phone
+                        </div>
+                        <div style="color:#6c757d;">
+                            +91 98765 43210
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom:28px;">
+                        <div style="font-weight:600;margin-bottom:6px;">
+                            📧 Email
+                        </div>
+                        <div style="color:#6c757d;">
+                            support@electrifyservices.com
+                        </div>
+                    </div>
+
+                    <div>
+                        <div style="font-weight:600;margin-bottom:6px;">
+                            🕒 Working Hours
+                        </div>
+                        <div style="color:#6c757d;">
+                            Monday – Saturday : 9 AM – 6 PM <br>
+                            Sunday : Closed
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- RIGHT PANEL MAP -->
+            <div class="col-lg-7 position-relative">
+
+                <div style="
+                    position:relative;
+                    height:100%;
+                    border-radius:0 26px 26px 0;
+                    overflow:hidden;
+                ">
+
+                    <!-- Premium Accent Bar -->
+                    <div style="
+                        height:6px;
+                        width:100%;
+                        background:linear-gradient(90deg,#32C36C,#7ff0b2,#32C36C);
+                        position:absolute;
+                        top:0;
+                        z-index:2;
+                    "></div>
+
+                    <!-- Floating Glass Header -->
+                    <div style="
+                        position:absolute;
+                        top:25px;
+                        left:50%;
+                        transform:translateX(-50%);
+                        padding:14px 30px;
+                        background:rgba(255,255,255,0.92);
+                        backdrop-filter:blur(12px);
+                        border-radius:40px;
+                        box-shadow:0 10px 25px rgba(0,0,0,0.12);
+                        z-index:3;
+                        text-align:center;
+                        min-width:300px;
+                    ">
+
+                        <div style="
+                            font-weight:600;
+                            color:#32C36C;
+                            font-size:16px;
+                            letter-spacing:0.4px;
+                        ">
+                            📍 Our Location – Kochi, Kerala
+                        </div>
+
+                        <div style="
+                            font-size:13px;
+                            color:#6c757d;
+                            margin-top:3px;
+                        ">
+                            Visit our office or navigate via Google Maps
+                        </div>
+
+                    </div>
+
+                    <!-- Map -->
+                    <iframe 
+                        src="https://maps.google.com/maps?q=kochi%20kerala&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                        width="100%" 
+                        height="520"
+                        style="
+                            border:0;
+                            filter:contrast(105%) saturate(110%);
+                        ">
+                    </iframe>
+
+                    <!-- Premium Pin -->
+                    <div style="
+                        position:absolute;
+                        top:55%;
+                        left:50%;
+                        transform: translate(-50%, -100%);
+                        font-size:44px;
+                        color:#32C36C;
+                        animation: premiumBounce 1.6s infinite ease-in-out;
+                        text-shadow:0 0 22px rgba(50,195,108,0.45);
+                        pointer-events:none;
+                        z-index:3;
+                    ">
+                        📍
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+</div>
+
+<style>
+@keyframes premiumBounce {
+    0%,100% { transform: translate(-50%, -100%); }
+    50% { transform: translate(-50%, -125%); }
+}
+</style>
+
+{% endblock content %}

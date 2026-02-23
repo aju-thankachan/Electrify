@@ -1,48 +1,132 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h2>Request Services</h2>
-    <form method="post">
-        {% csrf_token %}
+{% extends 'User/Head_User.html' %}
+{% block content %}
 
-    <table border="1">
+<style>
+/* Premium Background */
+body{
+    background: linear-gradient(135deg,white,white);
+}
 
-        <tr>
-            <td>Request To Date </td>
-            <td><input type="date" name="txt_bookingtodate"></td>
-        </tr>
-        <tr>
-            <td>Select Service Category </td>
-            <td>
-                <select name="select_category" id="">
-                <option value="">--select--</option>
-                  {% for i in categorydata %}
-                      <option value="{{i.id}}">{{i.category_name}}</option>
-                  {% endfor %}
-                </select>
-            </td>
-        </tr>
+/* Premium Card */
+.premium-card{
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    box-shadow: 0px 8px 25px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
 
-        <tr>
-            <td>Description</td>
-            <td><textarea name="txt_description" id="" rows="4" cols="30"></textarea></td>
-        </tr>
-        <tr>
-            <td colspan="2" align="center">
-                <input type="submit" name="btn_submit" value="Submit">
-                <input type="submit" name="btn_cancel" value="Cancel">
-            </td>
-        </tr>
-    </table><br>
+/* Inputs */
+.form-control, .form-select{
+    border-radius: 12px;
+    padding: 12px;
+    border: 1px solid #e5e5e5;
+    transition: 0.3s;
+}
 
-</form>
-</body>
-</html>
+.form-control:focus, .form-select:focus{
+    border-color:#32C36C;
+    box-shadow:0 0 8px rgba(50,195,108,0.3);
+}
+
+/* Submit Button */
+.btn-premium{
+    background: linear-gradient(45deg,#32C36C,#28a85a);
+    color:white;
+    border:none;
+    transition:0.2s;
+}
+
+.btn-premium:hover{
+    transform:scale(1.05);
+    box-shadow:0px 6px 18px rgba(50,195,108,0.4);
+    color: white
+}
+
+/* Tagline */
+.tagline{
+    font-size:14px;
+    color:#6c757d;
+    letter-spacing:0.5px;
+}
+</style>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+
+            <div class="premium-card p-5">
+
+                <!-- Heading -->
+                <h2 class="text-center fw-bold mb-2" style="color:#32C36C;">
+                    Submit Your Service Request
+                </h2>
+
+                <!-- Tagline -->
+                <p class="text-center tagline mb-4">
+                    Powering Your Needs With Skilled & Trusted Service Professionals
+                </p>
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <!-- Request Date -->
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">
+                            Request To Date
+                        </label>
+                        <input type="date" name="txt_bookingtodate" 
+                               class="form-control shadow-sm">
+                    </div>
+
+                    <!-- Category -->
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">
+                            Select Service Category
+                        </label>
+                        <select name="select_category" class="form-select shadow-sm">
+                            <option value="">-- Select Category --</option>
+                            {% for i in categorydata %}
+                                <option value="{{i.id}}">
+                                    {{i.category.category_name}}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">
+                            Service Description
+                        </label>
+                        <textarea name="txt_description" rows="4"
+                            class="form-control shadow-sm"
+                            placeholder="Briefly explain your service requirement..."></textarea>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="d-flex justify-content-center gap-3 mt-4">
+
+                        <button type="submit" name="btn_submit"
+                            class="btn btn-premium px-4 rounded-pill">
+                            Submit Request
+                        </button>
+
+                        <button type="submit" name="btn_cancel"
+                            class="btn btn-outline-secondary px-4 rounded-pill">
+                            Cancel
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
 {% if msg %}
 <script>
     alert("{{msg}}")
@@ -50,3 +134,4 @@
 </script>
 {% endif %}
 
+{% endblock content %}
